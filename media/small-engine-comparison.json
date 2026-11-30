@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "checks": 42,
+  "attachmentsCompared": 7,
+  "maximumLive": 8,
+  "scope": "Existing signed engine and complete unknown-input dense maps agree through first seven attachments; full49-site model checked separately by symbolic graph-code algebra."
+}

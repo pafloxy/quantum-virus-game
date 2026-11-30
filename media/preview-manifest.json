@@ -1,0 +1,25 @@
+{
+  "kind": "Prototype previews with paired classical feed-forward controls; dedicated linear animation pending",
+  "media": [
+    {
+      "file": "prototype-transport.gif",
+      "source_demo": "relay.gif",
+      "sha256": "c5f31608b19987a40af2cffbd31a321483e7fab3defbc3e748bea5e5457d6400",
+      "bytes": 1147607,
+      "classical_feedforward": true
+    },
+    {
+      "file": "prototype-recovery.gif",
+      "source_demo": "garden-recovery.gif",
+      "sha256": "be08b1ceb5b4df7066a33216000d214ae07cd7d4a6efa26f1a50b752757c34e8",
+      "bytes": 3329141,
+      "classical_feedforward": true
+    }
+  ],
+  "section2": {
+    "file": "centre-growth-7x7.gif",
+    "scope": "new checked 7x7 plus/CZ construction; growth only",
+    "sha256": "884783c0772d2fafa09cdf27ebc9f31b57608af8367c081e429efd1ce75bb96b"
+  },
+  "feedforward_revision": "3011261506"
+}

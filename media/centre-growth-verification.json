@@ -1,0 +1,30 @@
+{
+  "model": {
+    "passed": true,
+    "checks": 2640,
+    "turns": 48,
+    "live": 49,
+    "cz_edges": 48,
+    "independent_stabilizers": 48,
+    "logical_qubits": 1,
+    "distance": 1,
+    "logical_Z": {
+      "axis": "Z",
+      "site": 24,
+      "weight": 1
+    },
+    "reason": "Logical Z commutes with every stabilizer and anticommutes with logical X; it is not a stabilizer.",
+    "limits": "No destructive measurement executed in this growth-only animation."
+  },
+  "gif": {
+    "file": "centre-growth-7x7.gif",
+    "frames": 106,
+    "duration_ms": 24360,
+    "size": [
+      960,
+      740
+    ],
+    "sha256": "884783c0772d2fafa09cdf27ebc9f31b57608af8367c081e429efd1ce75bb96b",
+    "bytes": 4038865
+  }
+}
