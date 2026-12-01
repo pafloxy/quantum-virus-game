@@ -1,6 +1,6 @@
 ---
 date-init: Monday, November 30th 2026, 9:47:59 am
-date-modified: Monday, November 30th 2026, 10:14:20 pm
+date-modified: Tuesday, December 1st 2026, 1:28:57 am
 ---
 
 # Gamifying certain quantum protocols
@@ -69,12 +69,43 @@ The animation begins with one unknown input at (4,4). Each turn flashes a fresh 
 
 
 
+## 3. Carry the T state as well
+
+### Paradigm
+
+- An unknown input is prepared at one corner of a 7 × 7 lattice. Somewhere in the middle we also have a qubit prepared in a T state. The objective is to transport both to the other side, where all the qubits along the rightmost edge count as the output system.
+- So the player will again need to prepare + states, apply CZ between neighbouring sites, and make single-qubit measurements to propagate things across the lattice. The unknown input and the T resource are carried separately; we want to recover both at the end.
+- The actual challenge is to figure out how to describe both the transported state and the non-Clifford rotation using only the output qubits. Along with the accumulated Clifford and Pauli byproduct, this will need the **product rotation lemma**: using known stabilizers, we can rewrite the Pauli string generating a rotation gate, so that the same rotation on the encoded reference state can be interpreted to act on a different set of qubits.
+- This gives a trick to move the T gate to the desired set of qubits. We need to choose an allowed stabilizer rewrite and keep track of the signs; the final decoding should recover the original unknown input and the separate T state using only the right edge.
+
+**Carrying both to the right edge — with pauses showing the PRL rewrites.**
+
+![An unknown corner input and a separate middle T resource transported to the right edge of a seven-by-seven lattice, with explicit stabilizer witnesses changing the rotation support](media/prl-resource-7x7.gif)
+
+This calculated illustration pauses on the generator, the known stabilizer used to rewrite it, and the resulting generator on its new support. All seven output-edge qubits are used for the final encoding, followed by decoding within that edge. The T resource is preserved. Choosing these rewrites will be a student move in a later version; this GIF illustrates the idea. [Inspect the operation record](media/prl-resource-7x7-records.json) · [Verification](media/prl-resource-7x7-verification.json).
+
+### Lessons to learn:
+
+- Stabilizer information can be used to rewrite rotation gates on an encoded reference state. The physical support of a particular Pauli generator is therefore not the only set of qubits on which we can describe its action.
+- This can be used to move a T rotation to the output system. We still need to track Clifford changes of axes, measurement-dependent signs, and the byproduct needed to recover the input.
+- Getting the rotation onto the right edge and recovering the unknown state are both part of the objective. The final example checks both, while keeping the T resource as a separate state.
+
+## Run the game locally
+
+From this repository's root, run:
+
+```sh
+python3 -m http.server 8896 --bind 127.0.0.1
+```
+
+Open [http://127.0.0.1:8896/](http://127.0.0.1:8896/). This opens the existing game with its missions, demos, and circuit panels already included. Playing needs Python 3 and a browser; there is no build or installation step. Stop the server with Ctrl+C in the terminal where you started it.
+
+Start with **10 · Borrow the whole bridge**, then press **WATCH DEMO**. Use **NEXT**, **BACK**, or **PLAY** to follow it, and **TAKE OVER** to play from a shown position. Compare missions 08, 09, and 10 to see the effect of receiving plus states or an already entangled resource. Select qubits on the board for preparation and measurement, or neighbouring sites for CZ. The circuit updates as you play. At the exit, build and check the Clifford decoder. The audience/explorer controls and optional normal-form panel let you choose how much information to show. **DEMO LIBRARY / GIFS / RULES** contains the existing walkthroughs; the [GIF gallery](game/media/) also includes this new illustration.
+
 ## Work in this repository
 
-The two introductory paradigms are the current scope. [The detailed plan](docs/agent-plan.two-paradigms.md) records rules, budgets, feedback, failure cases, demo timing, acceptance checks, and decisions for later playtests. [The solutions note](docs/agent-note.solutions.md) keeps the answers separate from the student-facing description. [The migration plan](docs/agent-plan.source-migration.md) identifies the existing game modules that can be copied here after these examples are reviewed.
+The three paradigms above are the teaching proposals. The playable app is in `game/`, with fourteen scripted demonstrations and their GIFs. The first two descriptions remain as edited by the author. The 49-qubit centre-growth figure and the seven-qubit output-edge PRL figure are separate calculated illustrations; their full interactions are still to be designed.
 
-The GIFs are schematic renderings of calculated operation records in the game's arcade visual style. Their generation code belongs in `scripts/`; their inspectable records and verification receipts belong in `media/`. This package is being prepared before migration of the full playable application. Current live-game limits and the separate large-graph demonstration model must remain clearly labelled.
+Point your coding agent to [agent_handoff.md](agent_handoff.md) for setup, the module map, mathematical conventions, verification commands, explored ideas, limitations, and planned work. [The detailed two-paradigm plan](docs/agent-plan.two-paradigms.md) and [the instructor solutions](docs/agent-note.solutions.md) retain the earlier exercises. [The migration record](docs/agent-plan.source-migration.md) describes the app import. [scripts/README.md](scripts/README.md) explains how to regenerate the figures.
 
-No student account, real-time adversary, or score-based balance claim is needed for this first comparison. Resource limits and the amount of information revealed to a player remain playtest choices. General Pauli-string measurements, T-resource extraction, physical noise, and codes with larger distance are later extensions.
-
-This is a local collaborator package. No remote repository or license has yet been selected. The game source and publication rights should be reviewed before any public release.
+Resource limits and the amount of information revealed to a player remain playtest choices. Teaching effectiveness, competitive balance, and later adversarial or error-correction modes remain to be explored. Review publication rights and choose a license with the authors before a public release.

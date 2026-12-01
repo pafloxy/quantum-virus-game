@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "relay",
+      "decoded": true,
+      "frames": 48,
+      "duration_ms": 21000
+    },
+    {
+      "id": "resources",
+      "decoded": true,
+      "frames": 42,
+      "duration_ms": 18600
+    },
+    {
+      "id": "joint",
+      "decoded": true,
+      "frames": 48,
+      "duration_ms": 21000
+    },
+    {
+      "id": "cargo",
+      "decoded": true,
+      "frames": 48,
+      "duration_ms": 21000
+    },
+    {
+      "id": "food",
+      "decoded": true,
+      "frames": 42,
+      "duration_ms": 18600
+    },
+    {
+      "id": "turns",
+      "decoded": true,
+      "frames": 42,
+      "duration_ms": 18600
+    },
+    {
+      "id": "failure",
+      "decoded": true,
+      "frames": 7,
+      "duration_ms": 5400
+    }
+  ]
+}

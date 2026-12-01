@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "verifiedStages": 52,
+  "worstError": 2.7755575615628914e-16,
+  "inputColumns": 4,
+  "rotationConsumed": false,
+  "finalActive": [
+    6,
+    13,
+    20,
+    27,
+    34,
+    41,
+    48
+  ],
+  "outputOnly": true,
+  "separateResource": true,
+  "branches": {
+    "passed": true,
+    "transportBranches": 512,
+    "fullEdgeBranches": 12,
+    "inputColumns": 4,
+    "worstError": 7.850462293418873e-17,
+    "scope": "Every9bit transport branch; twelve full output-edge PRL/decoding branches; all logical input columns"
+  },
+  "prlStages": [
+    {
+      "phase": "prl",
+      "before": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIZIIIIIIIIIIIIIIIIIIIIIIII",
+        "sign": 1
+      },
+      "witness": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIZXIIIIIIIIIIIIIIIIIIIIIII",
+        "sign": 1,
+        "mask": 1
+      },
+      "after": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIIXIIIIIIIIIIIIIIIIIIIIIII",
+        "sign": 1
+      }
+    },
+    {
+      "phase": "prl",
+      "before": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIIIZIIIIIIIIIIIIIIIIIIIIII",
+        "sign": -1
+      },
+      "witness": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIIIZXIIIIIIIIIIIIIIIIIIIII",
+        "sign": 1,
+        "mask": 1
+      },
+      "after": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIIIIXIIIIIIIIIIIIIIIIIIIII",
+        "sign": -1
+      }
+    },
+    {
+      "phase": "edge-prl",
+      "before": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIIIIZIIIIIIIIIIIIIIIIIIIII",
+        "sign": -1
+      },
+      "witness": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIIIIZIIIIIIXIIIIIIZIIIIIII",
+        "sign": 1,
+        "mask": 4
+      },
+      "after": {
+        "word": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIXIIIIIIZIIIIIII",
+        "sign": -1
+      }
+    }
+  ],
+  "phaseConvention": "T = exp(i*pi/8) R_Z(pi/4); one common global phase omitted",
+  "runtimeScope": "7x7 lattice, at most7live qubits; original app unchanged"
+}

@@ -1,0 +1,20 @@
+{
+  "file": "prl-resource-7x7.gif",
+  "frames": 112,
+  "duration_ms": 35880,
+  "size": [
+    1280,
+    1020
+  ],
+  "sha256": "4b68d0866fa5a49fcd0925ecbcb778aa799bbf1d659e691cdd836ec125f7c272",
+  "bytes": 5456024,
+  "stills": [
+    "prl-resource-00-start.png",
+    "prl-resource-10-prl.png",
+    "prl-resource-29-prl.png",
+    "prl-resource-43-edge-encoded.png",
+    "prl-resource-44-edge-prl.png",
+    "prl-resource-51-recovered.png"
+  ],
+  "rendering": "Schematic of verified events and explicit algebraic PRL stages; not a user gameplay recording"
+}

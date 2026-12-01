@@ -1,0 +1,150 @@
+{
+  "kind": "scripted engine-generated positions, not human gameplay capture",
+  "rendering": "Pillow schematic arcade rendering of engine-generated states, not browser capture. Double pipes feed measurement parities into actual decoder sign corrections.",
+  "size": [
+    1120,
+    920
+  ],
+  "demos": [
+    {
+      "id": "relay",
+      "states": 16,
+      "frames": 32,
+      "duration_ms": 19400,
+      "sha256": "c5f31608b19987a40af2cffbd31a321483e7fab3defbc3e748bea5e5457d6400",
+      "file": "relay.gif",
+      "bytes": 1147607,
+      "final_classical_controls": 1
+    },
+    {
+      "id": "resources",
+      "states": 14,
+      "frames": 28,
+      "duration_ms": 17200,
+      "sha256": "a4429f2fdc76f32bcf927d6ab99226e960affb14718ed767fb45df0f49f685e5",
+      "file": "resources.gif",
+      "bytes": 1018038,
+      "final_classical_controls": 1
+    },
+    {
+      "id": "joint",
+      "states": 16,
+      "frames": 32,
+      "duration_ms": 19400,
+      "sha256": "a324e74a2b68f340534563a1563cce690cb25bb6b72817edd00033e42b68ad7d",
+      "file": "joint.gif",
+      "bytes": 1181311,
+      "final_classical_controls": 3
+    },
+    {
+      "id": "cargo",
+      "states": 16,
+      "frames": 32,
+      "duration_ms": 19400,
+      "sha256": "010a491e5eb15a55d84c4188f6fa7cd345ef8f30565bb6b249b4e6e5a21eb452",
+      "file": "cargo.gif",
+      "bytes": 1118323,
+      "final_classical_controls": 1
+    },
+    {
+      "id": "food",
+      "states": 14,
+      "frames": 28,
+      "duration_ms": 17200,
+      "sha256": "b2ff80454d9c9e7401255a97146b483ada7cad79cbbe906edfb2459f0abab6dc",
+      "file": "food.gif",
+      "bytes": 1007293,
+      "final_classical_controls": 1
+    },
+    {
+      "id": "turns",
+      "states": 14,
+      "frames": 28,
+      "duration_ms": 17200,
+      "sha256": "dfe8c6972d09e4226f28b098532afc12e0dc8f7be685f12188dd6e2773f3c8f7",
+      "file": "turns.gif",
+      "bytes": 1007913,
+      "final_classical_controls": 0
+    },
+    {
+      "id": "garden-empty",
+      "states": 47,
+      "frames": 94,
+      "duration_ms": 53500,
+      "sha256": "a9807eebd0519f7382939b7eeb35a02a7b20a0ce787a4b09a4e31a660c6ea61c",
+      "file": "garden-empty.gif",
+      "bytes": 3977623,
+      "final_classical_controls": 2
+    },
+    {
+      "id": "garden-plus",
+      "states": 41,
+      "frames": 82,
+      "duration_ms": 46900,
+      "sha256": "4253310baddff7bd845b63eb0c744f11044fed87d234eb8e4fa7b6b1bd92675d",
+      "file": "garden-plus.gif",
+      "bytes": 3519483,
+      "final_classical_controls": 2
+    },
+    {
+      "id": "garden-bridge",
+      "states": 36,
+      "frames": 72,
+      "duration_ms": 41400,
+      "sha256": "a62b103fb081ee1cdbc63ecb6065686ad69ee9f55ca94108b18e8d90ab929503",
+      "file": "garden-bridge.gif",
+      "bytes": 3124162,
+      "final_classical_controls": 2
+    },
+    {
+      "id": "garden-loop",
+      "states": 36,
+      "frames": 72,
+      "duration_ms": 41400,
+      "sha256": "cb05aafcdebf77151ff6d75e898a3d4c13d93a04798c1c4aeb350d491c7e9c23",
+      "file": "garden-loop.gif",
+      "bytes": 3094623,
+      "final_classical_controls": 3
+    },
+    {
+      "id": "garden-parallel",
+      "states": 36,
+      "frames": 72,
+      "duration_ms": 41400,
+      "sha256": "5829754ec37da89779961a67075c0634c84364ad8953dbe667bef80fe8809f8f",
+      "file": "garden-parallel.gif",
+      "bytes": 3108443,
+      "final_classical_controls": 4
+    },
+    {
+      "id": "garden-magic",
+      "states": 36,
+      "frames": 72,
+      "duration_ms": 41400,
+      "sha256": "7210a3f058ea205f6e639997e05f77b3e58715c5ce69152087d603e66544344a",
+      "file": "garden-magic.gif",
+      "bytes": 3128513,
+      "final_classical_controls": 2
+    },
+    {
+      "id": "failure",
+      "states": 3,
+      "frames": 5,
+      "duration_ms": 5100,
+      "sha256": "de5d7c7927986609332d392f08e1989052e1333a385084fc2b70bc5f3f2f3d35",
+      "file": "failure.gif",
+      "bytes": 171941,
+      "final_classical_controls": 0
+    },
+    {
+      "id": "garden-recovery",
+      "states": 39,
+      "frames": 77,
+      "duration_ms": 44700,
+      "sha256": "be08b1ceb5b4df7066a33216000d214ae07cd7d4a6efa26f1a50b752757c34e8",
+      "file": "garden-recovery.gif",
+      "bytes": 3329141,
+      "final_classical_controls": 2
+    }
+  ]
+}

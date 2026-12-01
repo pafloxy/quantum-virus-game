@@ -1,0 +1,21 @@
+{
+  "source_revision": "f2ade5a detached original research worktree; selected source hashed at import",
+  "files": {
+    "index.html": "963da6dc4686973d763ab1b8afbfd0b8ce44c8f53ccbb66346a00b140fdc1df2",
+    "style.css": "47ada9e34c45979b741851f07468b37267819536eecfc2e774fc03dae57a57d5",
+    "app.mjs": "199c20c1843eed18152f6c670a06e5aeee5af0ef66f46da981eee5d5639c73db",
+    "demos.mjs": "49a3c44cb7dbf4f3f3c8f922fef61b0d9674c947da3b1443e929a19d2f47bef2",
+    "diagnostic.mjs": "eca7c39198218f10d40564ceb96420fabee7a521ed4df27522995e196eeab67d",
+    "display-model.mjs": "575807f385281eee49e265a17595b0b9573747fe1c2e5195e0e6ca244cbcf1df",
+    "engine.mjs": "32f938a46489285581c5e18ec36bccda642328ed3c2238d1e4f7b62e1eec96ea",
+    "feedforward.mjs": "3f9d8111dd5d62364b8fea5ada379dd9f739ed3594a600b7d6edbf4ab530114d",
+    "levels.mjs": "396f5b91eca2b57a4600ca5a449e7651b02dcdf747acab8eb12d86f20202554c",
+    "limits.mjs": "c49e43a4c4719435457448332118fd2bd9f7e7024ba1e9d7c344ce54797e73ec",
+    "normal-form.mjs": "048fc2c93b11eb04d432fa5b3f7e38d30c5dcb3b2f409da7475884557e2bb37f",
+    "pauli.mjs": "acbac29ad2ca41e1364dc3ab007b909f54101c775dc0800bb768c42376d405a7",
+    "resource-missions.mjs": "ba344c3e7e9145a5ddd7a7bb426774188a3a16599326871e1f6c381387953b1c",
+    "tracking-view.mjs": "9983e4d9f2d7f0ec88b58e628cc4cd2dcf5139ac2ef740743d51c9e07ed9612c",
+    "view.mjs": "31bea285792773b943dbba5118f6052eda9ab6c6d27fcb7b9843f593defcd233"
+  },
+  "scope": "Only portable runtime, authored demo media and verification scripts. No private research desk, logs, sessions or credentials."
+}
