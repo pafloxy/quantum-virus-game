@@ -1,6 +1,6 @@
 ---
 date-init: Monday, November 30th 2026, 9:47:59 am
-date-modified: Tuesday, December 1st 2026, 8:39:55 pm
+date-modified: Wednesday, December 16th 2026, 1:15:17 am
 ---
 
 # Gamifying certain quantum protocols
@@ -35,6 +35,9 @@ Most of the game assumes we are on a recatangular lattice with a qubit at each l
 
 This existing calculated demo shows preparation, entangling, destructive measurements and decoding on a small grid. The dedicated four-site linear animation with a pause before revealing the Clifford and byproduct is still to be generated. This is a scripted demonstration, not a student playtest. [Rules and implementation plan](docs/agent-plan.two-paradigms.md#1-transport-on-a-line) · [Solution and calculation](docs/agent-note.solutions.md#1-linear-transport).
 
+We can as well make the quantum state walk around on the lattice. Here we start with two entangled qubits. We move the upper one first and then the lower one. The glow spreads over the third qubit once we apply CZ, and shrinks back to two when we measure the old one in X.
+
+![Two entangled qubits take turns walking around the lattice and recover their joint state at the exit](game/media/walk.gif)
 
 ### Lessons to learn :
 
@@ -105,11 +108,13 @@ python3 -m http.server 8896 --bind 127.0.0.1
 
 Open [http://127.0.0.1:8896/](http://127.0.0.1:8896/). This opens the existing game with its missions, demos, and circuit panels already included. Playing needs Python 3 and a browser; there is no build or installation step. Stop the server with Ctrl+C in the terminal where you started it.
 
+Open the [two-qubit walk](http://127.0.0.1:8896/game/?mission=walk&demo=play) or choose **16 · Two-qubit walk** in the game and press **WATCH DEMO**, then **PLAY**. Use **TAKE OVER** to try a different route.
+
 Start with **10 · Borrow the whole bridge**, then press **WATCH DEMO**. Use **NEXT**, **BACK**, or **PLAY** to follow it, and **TAKE OVER** to play from a shown position. Compare missions 08, 09, and 10 to see the effect of receiving plus states or an already entangled resource. Select qubits on the board for preparation and measurement, or neighbouring sites for CZ. The circuit updates as you play. At the exit, build and check the Clifford decoder. The audience/explorer controls and optional normal-form panel let you choose how much information to show. **DEMO LIBRARY / GIFS / RULES** contains the existing walkthroughs; the [GIF gallery](game/media/) also includes this new illustration.
 
 ## Work in this repository
 
-The three paradigms above are the teaching proposals. The playable app is in `game/`, with fourteen scripted demonstrations and their GIFs. The first two descriptions remain as edited by the author. The 49-qubit centre-growth figure and the seven-qubit output-edge PRL figure are separate calculated illustrations; their full interactions are still to be designed.
+The three paradigms above are the teaching proposals. The playable app is in `game/`, with fifteen scripted demonstrations and their GIFs. The first two descriptions remain as edited by the author. The 49-qubit centre-growth figure and the seven-qubit output-edge PRL figure are separate calculated illustrations; their full interactions are still to be designed.
 
 Point your coding agent to [agent_handoff.md](agent_handoff.md) for setup, the module map, mathematical conventions, verification commands, explored ideas, limitations, and planned work. [The detailed two-paradigm plan](docs/agent-plan.two-paradigms.md) and [the instructor solutions](docs/agent-note.solutions.md) retain the earlier exercises. [The migration record](docs/agent-plan.source-migration.md) describes the app import. [scripts/README.md](scripts/README.md) explains how to regenerate the figures.
 

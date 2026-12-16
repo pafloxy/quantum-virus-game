@@ -29,3 +29,31 @@ export function displayModel(s){
   let changed=true;while(changed){changed=false;for(const sites of hyperedges)if(sites.some(site=>support.has(site)))for(const site of sites)if(!support.has(site)){support.add(site);changed=true;}}
   return {...overlay,pulseSites:[...support].sort((a,b)=>a-b),representativeSites:seeds.filter(i=>live.has(i)),liveSites:[...live]};
 }
+
+/** Connect the walk's joint support with a soft envelope, independent of device CZ edges.
+ * Coordinates are in lattice units. A curved link leaves the vacant site between
+ * separated carriers clear for a fresh, still independent plus preparation.
+ * Usage: jointBridges(state) for the scripted branch or a user's takeover.
+ */
+export function jointBridges(s, model=displayModel(s)) {
+  if (!s.level.jointAura) return [];
+  const cols = s.level.cols;
+  const points = model.pulseSites.map(site => [site % cols, Math.floor(site / cols)]);
+  const links = [];
+  if (!points.length) return links;
+  const connected = [points.shift()];
+  while (points.length) {
+    let best = Infinity, from, next;
+    for (const a of connected) for (const [i,b] of points.entries()) {
+      const dist = Math.hypot(a[0]-b[0], a[1]-b[1]);
+      if (dist < best) { best = dist; from = a; next = i; }
+    }
+    const to = points.splice(next,1)[0];
+    const control = [(from[0]+to[0])/2, (from[1]+to[1])/2];
+    if (best >= 2 && from[0] === to[0]) control[0] += from[0] < cols/2 ? 1.1 : -1.1;
+    if (best >= 2 && from[1] === to[1]) control[1] += from[1] < s.level.rows/2 ? 1.1 : -1.1;
+    links.push({from,control,to});
+    connected.push(to);
+  }
+  return links;
+}

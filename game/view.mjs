@@ -18,7 +18,7 @@ export function controlLegendSvg(s,control,x,y,width){return `<foreignObject cla
 /** Render a Pauli rotation with native mathematical typography and LaTeX source. */
 export function rotationMath(r){const p=r.word,sign=r.sign<0?'-':'',identity=!/[^I]/.test(p);return `<span class="rotation" data-latex-source="\\rot{${esc(p)}}{${sign}\\pi/4}"><small>${esc(r.id)}${identity?' · GLOBAL PHASE':''}</small><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>R</mi><mtext>${esc(p)}</mtext></msub><mo>(</mo>${sign?'<mo>−</mo>':''}<mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></math></span>`;}
 export {resourceOverlay,displayModel} from './display-model.mjs';
-import {displayModel} from './display-model.mjs';
+import {displayModel,jointBridges} from './display-model.mjs';
 /** Paint faint dots, live lights, consumed outcomes and a whole-region aura.
  * Usage: boardSvg(game, selectedSites, {coordinates:false, resources:false}).
  * An explicit options.model is a display fixture for large visual previews;
@@ -32,7 +32,7 @@ export function boardSvg(s,selected=[],options={}){
     for(const other of [site%cols<cols-1?site+1:-1,site<(rows-1)*cols?site+cols:-1])if(other>=0){
       const ox=72+other%cols*112,oy=62+Math.floor(other/cols)*112,link=links.get([site,other].sort((a,b)=>a-b).join(':'));
       edges+=`<g data-edge="${site}" data-other="${other}" role="button" tabindex="0" aria-label="Select CZ pair (${coordinate(site,s.level)}) and (${coordinate(other,s.level)})"><title>${link?'Applied CZ on these surviving wires':'Select neighbouring sites for CZ'}</title><path class="rail ${link?(link.given?'given-link':'built-link'):''}" d="M${x},${y}L${ox},${oy}"/><rect class="edge-hit" x="${Math.min(x,ox)+(x===ox?-16:27)}" y="${Math.min(y,oy)+(y===oy?-16:27)}" width="${x===ox?32:58}" height="${y===oy?32:58}"/></g>`;
-      if(link&&support.has(site)&&support.has(other))cloud+=`<path d="M${x},${y}L${ox},${oy}"/>`;
+      if(!s.level.jointAura&&link&&support.has(site)&&support.has(other))cloud+=`<path d="M${x},${y}L${ox},${oy}"/>`;
     }
     const blocked=s.level.walls.includes(site),out=s.level.outputs.indexOf(site),input=s.level.inputs.indexOf(site),outcome=model.outcomes[site],trace=!live.has(site)&&outcome;
     tiles+=`<g data-site="${site}" data-live="${live.has(site)}" data-pulsing="${support.has(site)}" role="button" tabindex="0" aria-pressed="${chosen.has(site)}" aria-label="Site (${coordinate(site,s.level)}): ${blocked?'blocked':live.has(site)?'live':'empty'}"><title>${coordinate(site,s.level)}${trace?` · measured ${outcome.basis}, bit ${outcome.bit}`:''}</title><circle class="site-hit" cx="${x}" cy="${y}" r="25"/>${out>=0?`<circle class="exit-ring" cx="${x}" cy="${y}" r="22"/>`:''}${blocked?`<path class="blocked-site" d="M${x-5},${y-5}l10,10m0,-10l-10,10"/>`:trace||plus.has(site)?'':`<circle class="site-dot ${live.has(site)?'is-live':'is-idle'}" cx="${x}" cy="${y}" r="${live.has(site)?11:5}"/>`}</g>`;
@@ -40,9 +40,26 @@ export function boardSvg(s,selected=[],options={}){
     labels+=`<g class="labels"><text class="coordinate" x="${x}" y="${y-32}"${options.coordinates===false?' hidden':''}>(${coordinate(site,s.level)})</text>${input>=0||out>=0?`<text class="port-label ${out>=0?'output-port':''}" x="${x}" y="${y+40}">${out>=0?'OUT '+(out+1):'IN '+(input+1)}</text>`:''}${plus.has(site)?`<text class="prepared-plus" data-plus-site="${site}" x="${x}" y="${y+9}">+</text>`:''}${foods.has(site)?`<text class="food-marker" x="${x}" y="${y+7}">T</text>`:''}${trace?`<circle class="measurement-ring" cx="${x}" cy="${y}" r="19"/><text class="measurement-trace" data-outcome="${outcome.bit}" x="${x}" y="${y+7}">${outcome.bit?'−':'+'}</text>`:''}${chosen.has(site)?`<circle class="selected" cx="${x}" cy="${y}" r="27"/>`:''}</g>`;
     if(support.has(site))cloud+=`<circle class="aura-cell" data-aura-site="${site}" cx="${x}" cy="${y}" r="37"/>`;
   }
+  // Soft shared field only. It does not contribute a CZ to the device history.
+  const point = ([x,y]) => [72+x*112,62+y*112].join(',');
+  for(const {from,control,to} of jointBridges(s,model)){
+    cloud+=`<path data-joint-aura="true" d="M${point(from)}Q${point(control)} ${point(to)}"/>`;
+  }
+  // Follow each input through the turns. These dashed trails are history, never CZ edges.
+  const trails=[],heads=[];
+  for(const [lane,path] of (options.walk?.paths??[]).entries()){
+    const color=['#79f3cd','#ffb26c'][lane];
+    const points=path.map(q=>[72+q%cols*112,62+Math.floor(q/cols)*112]);
+    const [x,y]=points.at(-1);
+    for(let i=1;i<points.length;i++){
+      const [a,b]=points[i-1], [c,d]=points[i];
+      trails.push(`<path d="M${a+(c-a)*.22} ${b+(d-b)*.22}L${a+(c-a)*.78} ${b+(d-b)*.78}" stroke="${color}" stroke-width="4" opacity=".45" stroke-dasharray="7 8" pointer-events="none"/>`);
+    }
+    heads.push(`<g pointer-events="none" data-lane="${lane}"><circle cx="${x}" cy="${y}" r="18" fill="${color}"/><text x="${x}" y="${y+7}" fill="#151225" font-size="21" font-weight="bold" text-anchor="middle">${'AB'[lane]}</text></g>`);
+  }
   const indices=`<g class="grid-indices" aria-label="Grid index: x is row, y is column"><text class="grid-axis-key" x="25" y="21">x/y</text>${Array.from({length:cols},(_,j)=>`<text x="${72+j*112}" y="21">${j+1}</text>`).join('')}${Array.from({length:rows},(_,j)=>`<text x="25" y="${67+j*112}">${j+1}</text>`).join('')}</g>`;
   const fragment=s.level.fragment,frame=fragment?`<rect class="fragment-boundary" x="${72+Math.min(...fragment.sites.map(i=>i%cols))*112-48}" y="${62+Math.min(...fragment.sites.map(i=>Math.floor(i/cols)))*112-51}" width="${(Math.max(...fragment.sites.map(i=>i%cols))-Math.min(...fragment.sites.map(i=>i%cols)))*112+96}" height="${(Math.max(...fragment.sites.map(i=>Math.floor(i/cols)))-Math.min(...fragment.sites.map(i=>Math.floor(i/cols))))*112+103}"${options.resources===false?' hidden':''}/>`:'';
-  return `<svg class="board-svg" viewBox="0 0 ${w} ${h}" style="--ratio:${w/h};--min-width:${cols*68+20}px" role="group" aria-label="${rows} by ${cols} transport lattice"><defs><filter id="goo" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7"/></filter><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter></defs>${indices}${frame}${edges}<g class="steady-glows" aria-hidden="true" filter="url(#soft)">${steady}</g><g id="tiles">${tiles}</g><g class="aura-overlay" aria-hidden="true"><g class="halo" filter="url(#soft)">${cloud}</g><g class="aura" filter="url(#goo)">${cloud}</g></g>${labels}</svg>`;
+  return `<svg class="board-svg" data-joint="${Boolean(s.level.jointAura)}" viewBox="0 0 ${w} ${h}" style="--ratio:${w/h};--min-width:${cols*68+20}px" role="group" aria-label="${rows} by ${cols} transport lattice"><defs><filter id="goo" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7"/></filter><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter></defs>${indices}${frame}${edges}${trails.join('')}<g class="steady-glows" aria-hidden="true" filter="url(#soft)">${steady}</g><g id="tiles">${tiles}</g><g class="aura-overlay" aria-hidden="true"><g class="halo" filter="url(#soft)">${cloud}</g><g class="aura" filter="url(#goo)">${cloud}</g></g>${labels}${heads.join('')}</svg>`;
 }
 /** Build physical wire lifetimes and assign one immutable classical bit per measurement. */
 export function circuitModel(s){const wires=[],live=new Map(),columns=[],classical=[],controls=decoderControls(s),byEvent=new Map(controls.map(c=>[c.event,c]));

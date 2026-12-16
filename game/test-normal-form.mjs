@@ -38,6 +38,6 @@ function main(){let checks=0,states=0,worstError=0;
     }
     assert.ok(trackingPanel(s,timeline).includes('FOLLOW LIVE'));assert.ok(equivalentCircuit(s,r).length>0);assert.equal(typeof rotationTransport(s,r),'string');checks+=3;assert.equal(JSON.stringify(s),original);checks++;states++;
   }
-  console.log(JSON.stringify({passed:true,checks,states,worstError,scope:'all 14 scripted demonstrations; full joint-input maps up to one common global phase; inverse Clifford transport, signed Y, frame parities, destructive support and repeated-site records'}));
+  console.log(JSON.stringify({passed:true,checks,states,worstError,scope:'all scripted demonstrations; full joint-input maps up to one common global phase; inverse Clifford transport, signed Y, frame parities, destructive support and repeated-site records'}));
 }
 main();

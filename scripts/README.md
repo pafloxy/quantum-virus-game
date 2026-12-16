@@ -27,3 +27,9 @@ The calculation needs Node.js with ES modules and `node:util`'s `parseArgs`. The
 ## Original game walkthroughs
 
 From `game/`, run `node export-demos.mjs`, then `python3 render_demos.py`. To render a single example, use e.g. `python3 render_demos.py --only garden-bridge`. The exporter writes the local `game/media/demo-states.json`; the renderer updates the corresponding GIFs, stills, gallery and manifest. The gallery's additional PRL illustration card is maintained separately and must be retained if the original gallery is regenerated. Original game runtime files are hashed in [the import manifest](../docs/import-manifest.json).
+
+## Two-qubit walk
+
+From the repository root, run `node game/test-walk.mjs` to check the alternating transfers and `python3 -B scripts/render_walk.py` to recreate [the walk GIF](../game/media/walk.gif). The renderer reads the same game positions and joint aura as the playable walk. The original batch exporter covers the other fourteen demos.
+
+Each step moves A and then B. At the bends B can use a site that A has just vacated by preparing a fresh plus there. The old measurement stays in the register. The purple glow marks the region carrying the joint input, and the solid line marks a device CZ.

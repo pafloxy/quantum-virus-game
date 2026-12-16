@@ -20,3 +20,18 @@ body[data-show-tracking=false] .detail-tracking{display:none!important}.measurem
 /* Paired classical feed-forward into the outcome-dependent Pauli gates. */
 .control-pipe{stroke:#f0c58c;stroke-width:1.25;fill:none}.control-head{stroke:#f0c58c;stroke-width:1.5;fill:none}.control-tap,.control-source{fill:#211a2c;stroke:#f0c58c;stroke-width:1.5}.control-source{fill:#f0c58c}.control-value{fill:#f0c58c;font-size:11px}.control-idle{opacity:.5}.normal-frame.control-idle rect{stroke-dasharray:4 3}.control-expression>div{display:flex;align-items:center;gap:12px;color:#f0c58c;white-space:nowrap;height:29px}.control-expression math{font-size:16px}.control-expression span{font-size:10px;color:#b8a6c6}#circuit:has(.classical-control){max-height:440px}
 .control-key{position:sticky;left:0;max-width:100%;padding:4px 0 10px}.control-key>div{display:flex;align-items:center;gap:14px;margin:6px 0;color:#f0c58c}.control-key math{font-size:18px}.control-key span{font-size:8px;color:#b0e4c1}
+
+/* A recorded walk has no board hit targets. Keep both exits visible on small screens. */
+body[data-walk=true] .board-svg{min-width:0}
+body[data-walk=true] .board-scroll{padding:0 3px}
+body[data-walk=true] #guide-caption{min-height:2.8em}
+body[data-walk=true] #card{display:none}
+body[data-walk=true] .workbench{grid-template-columns:1fr}
+
+.board-svg[data-joint=true] .aura,.board-svg[data-joint=true] .halo{fill:#c89aff;animation-delay:var(--pulse-offset,0s)}
+.board-svg[data-joint=true] .aura path,.board-svg[data-joint=true] .halo path{fill:none;stroke:#c89aff;stroke-linecap:round}
+.board-svg[data-joint=true] .aura path{stroke-width:43}
+.board-svg[data-joint=true] .halo path{stroke-width:69}
+body[data-walk=true] .board-help,body[data-walk=true] #group,body[data-walk=true] #clear{display:none}
+body[data-walk=true] .mission-text{max-width:100%}
+@media(min-width:950px){body[data-walk=true] .guide-buttons{display:flex;flex-wrap:wrap}body[data-walk=true] #guide{grid-template-columns:1fr auto}}

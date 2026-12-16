@@ -4,8 +4,11 @@
 import {createGame,act,decode,hintDecoder,coordinate} from './engine.mjs';
 import {verifyState} from './diagnostic.mjs';
 import {levelById,LEVELS} from './levels.mjs';
+import {createWalkDemo} from './walk.mjs';
 /** Generate one full mission walkthrough, with an explicit recorded outcome branch. */
-export function createDemo(id){const level=levelById(id),frames=[];let state=createGame(level.config);
+export function createDemo(id){
+  if(id==='walk')return createWalkDemo();
+  const level=levelById(id),frames=[];let state=createGame(level.config);
   /** Record a calculated state and its bounded full-map diagnostic. */
   function push(caption){const check=verifyState(state);if(!check.passed)throw new Error(`Demo ${id}: factorization failed ${JSON.stringify(check)}`);frames.push({state:structuredClone(state),caption,check});}
   /** Execute one demonstrated physical action through the same public engine. */

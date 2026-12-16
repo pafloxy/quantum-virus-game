@@ -28,6 +28,6 @@ function main(){let checks=0,states=0,controls=0;
     for(const c of model.controls){const index=steps.findIndex(r=>r.event===c.event),r=steps[index-1],row=onOutputs(r.reference,r.reference.logical[c.logical][c.axes[0]],s.level.outputs),col=model.columns.find(e=>e.id===c.event),after=gateRegister(r.reference,col);assert.equal(controlValue(c,s.tape),1);assert.equal(c.constant,Number(row.sign<0));assert.ok(c.terms.every(i=>model.classical[i].event<c.event));assert.ok(col.decoder&&['x','y','z'].includes(col.type));assert.equal(onOutputs(after,after.logical[c.logical][c.axes[0]],s.level.outputs).sign,-row.sign);checks+=5;controls++;}
     assert.equal(JSON.stringify(s),before);checks++;states++;
   }
-  console.log(JSON.stringify({passed:true,checks,states,controls,scope:'16 full-input branch replays, signed Y transfers, zero-control skip, rejected decoder, site reuse, and causal SVG control metadata over all14demos'}));
+  console.log(JSON.stringify({passed:true,checks,states,controls,scope:'16 full-input branch replays, signed Y transfers, zero-control skip, rejected decoder, site reuse, and causal SVG control metadata over all demos'}));
 }
 main();
