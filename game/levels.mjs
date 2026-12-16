@@ -1,6 +1,6 @@
 /** Small authored missions. Usage: createGame(LEVELS[0].config). */
 import {RESOURCE_MISSIONS} from './resource-missions.mjs';
-import {WALK} from './walk.mjs';
+import {WALK} from './walk.mjs?rev=1612260120';
 export const LEVELS=[
  {id:'relay',title:'01 · Unknown cargo',tag:'PART 1',description:'Carry one arbitrary unknown qubit to the exit. Two live qubits force you to measure behind.',config:{rows:3,cols:3,inputs:[0],outputs:[8],cap:2,budget:{plus:5,cz:5,measure:5},mode:'relay'}},
  {id:'resources',title:'02 · Borrowed bridge',tag:'PART 1',description:'A supplied plus qubit and CZ save tokens. They still count toward the live cap.',config:{rows:3,cols:3,inputs:[0],outputs:[8],cap:2,budget:{plus:3,cz:3,measure:4},resources:[{site:1}],edges:[[0,1]],mode:'relay'}},

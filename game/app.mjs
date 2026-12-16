@@ -4,11 +4,11 @@
  */
 import {createGame,act,decode,hintDecoder,inspect,coordinate,adjacent} from './engine.mjs';
 import {verifyState} from './diagnostic.mjs';
-import {LEVELS,levelById} from './levels.mjs';
-import {createDemo,failureDemo,resourceRecoveryDemo} from './demos.mjs';
-import {boardSvg,circuitSvg,circuitRegisterSvg,circuitModel,rowText,rotationMath,esc,classicalRegister} from './view.mjs';
+import {LEVELS,levelById} from './levels.mjs?rev=1612260120';
+import {createDemo,failureDemo,resourceRecoveryDemo} from './demos.mjs?rev=1612260120';
+import {boardSvg,circuitSvg,circuitRegisterSvg,circuitModel,rowText,rotationMath,esc,classicalRegister} from './view.mjs?rev=1612260120';
 import {normalForm} from './normal-form.mjs';
-import {trackingPanel,equivalentCircuit,rotationTransport} from './tracking-view.mjs';
+import {trackingPanel,equivalentCircuit,rotationTransport} from './tracking-view.mjs?rev=1612260120';
 import {LIMITS,pairs} from './limits.mjs';
 const requestedMission=new URLSearchParams(location.search).get('mission');
 let level=levelById(LEVELS.some(l=>l.id===requestedMission)?requestedMission:'garden-bridge'),state=createGame(level.config),selected=[],basis='X',groupMode=false,history=[],notice='',draft=[],guide=null,match=null,timer=null,revision=0,audit=verifyState(state),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,7 +72,7 @@ function render(){applyDisplay();document.body.dataset.motion=motion?'on':'off';
   const rows=[...view.stabilizers.map((r,j)=>({name:'S'+(j+1),...r})),...view.logical.flatMap((p,j)=>[{name:'IN'+(j+1)+' X',...p.X},{name:'IN'+(j+1)+' Z',...p.Z}])];$('ledger').innerHTML=`<p class="micro">Reference Clifford scaffold only · live site order: ${state.register.active.map(i=>'('+coordinate(i,state.level)+')').join(' ')}</p><div class="ledger-table"><table>${rows.map(r=>`<tr><td>${r.name}</td><td><code>${rowText(r,state.register.active)}</code></td></tr>`).join('')}</table></div>`;renderExtraction();
   renderTracking();for(const id of ['board','card','bits','logical','circuit','circuit-register','extraction','certificates','tracking-panel','normal-circuit']){$(id).dataset.revision=revision;$(id).dataset.events=state.events.length;}
   $('undo').disabled=Boolean(guide)||!history.length;$('restart').disabled=Boolean(guide);$('board').inert=Boolean(guide);$('mission').disabled=$('watch').disabled=$('group').disabled=$('clear').disabled=Boolean(guide);$('settings').inert=Boolean(guide);$('guide').hidden=!guide;
-  if(guide){$('guide-count').textContent=`SCRIPTED ENGINE DEMO · ${guide.index+1}/${guide.frames.length}`;$('guide-title').textContent=guide.title;$('guide-caption').textContent=guide.frames[guide.index].caption;$('demo-back').disabled=guide.index===0;$('demo-next').disabled=guide.index===guide.frames.length-1;$('demo-play').textContent=timer?'PAUSE':'PLAY';}
+  if(guide){$('guide-count').textContent=`SCRIPTED ENGINE DEMO · ${guide.index+1}/${guide.frames.length}`;$('guide-title').textContent=guide.title;$('guide-caption').textContent=guide.frames[guide.index].caption;$('demo-back').disabled=guide.index===0;$('demo-next').disabled=guide.index===guide.frames.length-1;$('demo-play').textContent=timer?'PAUSE':guide.id==='walk'&&guide.index===guide.frames.length-1?'REPLAY':'PLAY';}
   if(followCorrection){const rendered=state;requestAnimationFrame(()=>{if(state===rendered&&circuitMode==='physical'){$('circuit').scrollLeft=$('circuit').scrollWidth;$('circuit').scrollTop=$('circuit').scrollHeight;}});}
 }
 /** Select a site, with optional pair/group extension. */
@@ -106,7 +106,14 @@ function stepDemo(delta){if(!guide)return;guide.index=Math.max(0,Math.min(guide.
 /** Advance one timed inspection step. */
 function tick(){stepDemo(1);}
 /** Start/pause the scripted walkthrough animation. */
-function playDemo(){if(timer)stopTimer();else if(guide&&guide.index<guide.frames.length-1)timer=setInterval(tick,guide.id==='walk'?320:1500);render();}
+function playDemo(){
+  if(timer)stopTimer();
+  else if(guide){
+    if(guide.id==='walk' && guide.index===guide.frames.length-1)stepDemo(-guide.index);
+    if(guide.index<guide.frames.length-1)timer=setInterval(tick,guide.id==='walk'?320:1500);
+  }
+  render();
+}
 /** Resume free play from a selected calculated position. */
 function takeover(){if(!guide)return;stopTimer();history=[];for(let i=0;i<guide.index;i++)history.push({...snapshot(),state:structuredClone(guide.frames[i].state),audit:guide.frames[i].check});guide=null;match=null;selected=[];draft=[];notice='Taken over from the recorded branch.';revision++;render();}
 /** Restore the match saved before starting the demonstration. */

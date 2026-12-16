@@ -3,7 +3,7 @@
  * MathML follows the native mathematical typography already used by the game.
  */
 import {coordinate} from './engine.mjs';
-import {esc,rotationMath,measurementMath,measurementLabel,controlPipeSvg,controlLegendSvg} from './view.mjs';
+import {esc,rotationMath,measurementMath,measurementLabel,controlPipeSvg,controlLegendSvg} from './view.mjs?rev=1612260120';
 import {circuitNormalForm} from './normal-form.mjs';
 import {frameControls} from './feedforward.mjs';
 

@@ -17,8 +17,8 @@ export function controlPipeSvg(control,x,gateBottom,busY){return `<g class="clas
 export function controlLegendSvg(s,control,x,y,width){return `<foreignObject class="control-expression" x="${x}" y="${y}" width="${width}" height="29"><div xmlns="http://www.w3.org/1999/xhtml"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>${control.type.toUpperCase()}</mi><mtext>${coordinate(control.site,s.level)}</mtext></msub><mo>⇐</mo><mrow>${controlMath(s,control)}</mrow><mo>=</mo><mn>${control.value}</mn></math><span>${control.value?'apply':'skip'}</span></div></foreignObject>`;}
 /** Render a Pauli rotation with native mathematical typography and LaTeX source. */
 export function rotationMath(r){const p=r.word,sign=r.sign<0?'-':'',identity=!/[^I]/.test(p);return `<span class="rotation" data-latex-source="\\rot{${esc(p)}}{${sign}\\pi/4}"><small>${esc(r.id)}${identity?' · GLOBAL PHASE':''}</small><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>R</mi><mtext>${esc(p)}</mtext></msub><mo>(</mo>${sign?'<mo>−</mo>':''}<mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></math></span>`;}
-export {resourceOverlay,displayModel} from './display-model.mjs';
-import {displayModel,jointBridges} from './display-model.mjs';
+export {resourceOverlay,displayModel} from './display-model.mjs?rev=1612260120';
+import {displayModel,jointBridges} from './display-model.mjs?rev=1612260120';
 /** Paint faint dots, live lights, consumed outcomes and a whole-region aura.
  * Usage: boardSvg(game, selectedSites, {coordinates:false, resources:false}).
  * An explicit options.model is a display fixture for large visual previews;
