@@ -3,8 +3,8 @@
  */
 import {createGame,act,decode,hintDecoder,coordinate} from './engine.mjs';
 import {verifyState} from './diagnostic.mjs';
-import {levelById,LEVELS} from './levels.mjs?rev=1612260120';
-import {createWalkDemo} from './walk.mjs?rev=1612260120';
+import {levelById,LEVELS} from './levels.mjs?rev=1612260149';
+import {createWalkDemo} from './walk.mjs?rev=1612260149';
 /** Generate one full mission walkthrough, with an explicit recorded outcome branch. */
 export function createDemo(id){
   if(id==='walk')return createWalkDemo();

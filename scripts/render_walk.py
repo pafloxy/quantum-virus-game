@@ -15,7 +15,8 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-W, H = 900, 720
+ROWS, COLS = 8, 9
+W, H = 900, 310 + (ROWS - 1) * 82
 BG = '#13111f'
 FIELD = '#1c1a2b'
 INK = '#fff6eb'
@@ -30,7 +31,7 @@ import {decoderControls} from './feedforward.mjs';
 import {displayModel,jointBridges} from './display-model.mjs';
 const {frames}=createWalkDemo();
 console.log(JSON.stringify(frames.map(({walk,state:s})=>({
-  ...walk, bits:s.tape, outputs:s.level.outputs, decoder:s.decoder,
+  ...walk, rows:s.level.rows, cols:s.level.cols, bits:s.tape, outputs:s.level.outputs, decoder:s.decoder,
   sites:displayModel(s).pulseSites, bridges:jointBridges(s),
   controls:s.decoder.length?decoderControls(s):[], live:s.register.active.length
 }))));
@@ -44,8 +45,8 @@ def font(size: int) -> ImageFont.FreeTypeFont:
 
 
 def xy(site: int) -> tuple[int, int]:
-    """Place row-major game sites on the six-by-nine illustration."""
-    return 106 + 86 * (site % 9), 150 + 82 * (site // 9)
+    """Place row-major game sites on the walk illustration."""
+    return 106 + 86 * (site % COLS), 150 + 82 * (site // COLS)
 
 
 def disc(draw: ImageDraw.ImageDraw, site: int, r: int, fill: str | None,
@@ -71,16 +72,16 @@ def base() -> Image.Image:
             d.rectangle((30+i*18, y, 42+i*18, y+13), fill=color if i == 2 else FADED[j])
     text(d, 104, 26, 'QUANTUM SNAKE', 17, MINT, 'lm')
     text(d, 103, 57, 'TWO-QUBIT WALK', 32, INK, 'lm')
-    d.rounded_rectangle((25, 92, 875, 607), radius=12, fill=FIELD, outline='#534667', width=2)
-    for q in range(54):
+    d.rounded_rectangle((25, 92, 875, H-113), radius=12, fill=FIELD, outline='#534667', width=2)
+    for q in range(ROWS * COLS):
         x, y = xy(q)
-        if q % 9 == 0:
-            text(d, 54, y, str(q//9+1), 17, '#9081a6')
-            d.line((x, y, xy(q+8)[0], y), fill='#39344b', width=2)
-        if q < 9:
+        if q % COLS == 0:
+            text(d, 54, y, str(q//COLS+1), 17, '#9081a6')
+            d.line((x, y, xy(q+COLS-1)[0], y), fill='#39344b', width=2)
+        if q < COLS:
             text(d, x, 114, str(q+1), 17, '#9081a6')
-            d.line((x, y, x, xy(q+45)[1]), fill='#39344b', width=2)
-    for q in range(54):
+            d.line((x, y, x, xy(q+(ROWS-1)*COLS)[1]), fill='#39344b', width=2)
+    for q in range(ROWS * COLS):
         disc(d, q, 6, '#6b5d82')
     return im
 
@@ -111,45 +112,45 @@ def footer(d: ImageDraw.ImageDraw, frame: dict[str, Any]) -> None:
     """Highlight the actual phase or show the branch-specific output decoder."""
     phase = frame['phase']
     if phase == 'won':
-        text(d, 42, 646, 'JOINT STATE', 22, MINT, 'lm')
-        text(d, 42, 680, 'RECOVERED', 24, INK, 'lm')
+        text(d, 42, H-74, 'JOINT STATE', 22, MINT, 'lm')
+        text(d, 42, H-40, 'RECOVERED', 24, INK, 'lm')
         for lane, site in enumerate(frame['outputs']):
             x = 328+lane*292
-            text(d, x-45, 647, 'AB'[lane], 24, LANES[lane])
+            text(d, x-45, H-73, 'AB'[lane], 24, LANES[lane])
             gates = [g['type'] for g in frame['decoder'] if g['site'] == site]
-            d.line((x-24,647,x+len(gates)*58-23,647), fill=MUTED, width=2)
+            d.line((x-24,H-73,x+len(gates)*58-23,H-73), fill=MUTED, width=2)
             for i, gate in enumerate(gates):
                 gx = x+i*58
-                d.rectangle((gx-20,626,gx+20,667), fill=FIELD, outline=LANES[lane], width=2)
-                text(d, gx, 647, gate.upper(), 23)
+                d.rectangle((gx-20,H-94,gx+20,H-53), fill=FIELD, outline=LANES[lane], width=2)
+                text(d, gx, H-73, gate.upper(), 23)
                 if any(c['site']==site and c['type']==gate for c in frame['controls']):
                     for dx in (-2,2):
-                        d.line((gx+dx,696,gx+dx,674), fill=MINT, width=2)
-                    d.polygon([(gx-6,677),(gx+6,677),(gx,668)], fill=MINT)
-                    d.ellipse((gx-4,691,gx+4,699),fill=MINT)
-        text(d,285,694,'bits',17,MINT,'rm')
-        for y in (693,697):
+                        d.line((gx+dx,H-24,gx+dx,H-46), fill=MINT, width=2)
+                    d.polygon([(gx-6,H-43),(gx+6,H-43),(gx,H-52)], fill=MINT)
+                    d.ellipse((gx-4,H-29,gx+4,H-21),fill=MINT)
+        text(d,285,H-26,'bits',17,MINT,'rm')
+        for y in (H-27,H-23):
             d.line((300,y,790,y),fill=MINT,width=2)
         return
     if phase in ('start', 'decode'):
-        label = 'One entangled pair. Move A, then B.' if phase == 'start' else 'Both at the exit. Which corrections undo the walk?'
-        text(d, 450, 660, label, 25)
+        label = 'One entangled pair. A, then B. Use each site once.' if phase == 'start' else 'Both at the exit. Which corrections undo the walk?'
+        text(d, 450, H-60, label, 25)
         return
     for i,(key,label) in enumerate([('prepare','PREPARE +'),('cz','APPLY CZ'),('measure','MEASURE X')]):
         x = 170 + i*280
         on = key == phase
-        d.rounded_rectangle((x-122,627,x+122,673),radius=5,fill=MINT if on else '#2c273d')
-        text(d,x,650,label,23,BG if on else MUTED)
+        d.rounded_rectangle((x-122,H-93,x+122,H-47),radius=5,fill=MINT if on else '#2c273d')
+        text(d,x,H-70,label,23,BG if on else MUTED)
         if i<2:
-            text(d,x+140,650,'›',27,MUTED)
+            text(d,x+140,H-70,'›',27,MUTED)
     lane = frame['move']['lane']
     active = 'AB'[lane]
     if phase == 'measure':
         b = frame['bits'][-1]
-        status = f"{active} moved     m({b['site']//9+1},{b['site']%9+1}) = {b['bit']}"
+        status = f"{active} moved     m({b['site']//COLS+1},{b['site']%COLS+1}) = {b['bit']}"
     else:
         status = active + ('   /   fresh plus' if phase == 'prepare' else '   /   three sites share the glow')
-    text(d,450,696,status,19,LANES[lane])
+    text(d,450,H-24,status,19,LANES[lane])
 
 
 def render(bg: Image.Image, frame: dict[str, Any], pulse: int, total: int) -> Image.Image:
@@ -207,6 +208,7 @@ def render(bg: Image.Image, frame: dict[str, Any], pulse: int, total: int) -> Im
 def main() -> None:
     """Render the calculated positions and verify the loop is readable."""
     frames = json.loads(subprocess.check_output(['node','--input-type=module','-e',DATA],cwd=ROOT/'game'))
+    assert (frames[0]['rows'],frames[0]['cols']) == (ROWS,COLS)
     bg = base()
     pics, times = [], []
     # Use one palette throughout, so idle dots and text never flash between operations.

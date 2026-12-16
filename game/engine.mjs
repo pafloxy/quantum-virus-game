@@ -60,11 +60,16 @@ export function createGame(config={}){
   for(const [site,other] of level.edges){if(!adjacent(site,other,level)||!s.register.active.includes(site)||!s.register.active.includes(other))throw new Error('A supplied CZ needs neighbouring live sites.');clifford(s,{type:'cz',site,other},true);}
   updateGoals(s);return s;
 }
+/** A destructive measurement retires the site for the rest of a single-use mission. */
+export function retiredSite(state,site){
+  return Boolean(state.level.singleUse && state.tape.some(bit => bit.site === site));
+}
 /** Execute one guarded device operation without mutating the supplied state. */
 export function act(state,action,forcedOutcome){
   if(!['playing','ready'].includes(state.status))throw new Error('Undo or restart before another move.');validSite(state,action.site);
   const {type,site}=action,key=type==='prepare'?'plus':type==='cz'?'cz':type==='measure'?'measure':null;
   if(!key)throw new Error('Use plus preparation, neighbouring CZ or a single-qubit Pauli measurement.');
+  if(type==='prepare'&&retiredSite(state,site))throw new Error('This measured site is retired. Choose an unused site.');
   if(state.remaining[key]<1)throw new Error(`No ${key} tokens remain.`);
   if(state.level.walls.includes(site))throw new Error('This lattice site is blocked.');
   const live=state.register.active.includes(site);if(type==='prepare'&&live)throw new Error('This site already has a qubit.');if(type!=='prepare'&&!live)throw new Error('Choose a live qubit.');

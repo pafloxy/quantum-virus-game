@@ -2,13 +2,14 @@
 import assert from 'node:assert/strict';
 import {replay} from './diagnostic.mjs';
 import {createWalkDemo, WALK} from './walk.mjs';
-import {adjacent} from './engine.mjs';
+import {act, adjacent} from './engine.mjs';
 import {displayModel, jointBridges} from './display-model.mjs';
 import {boardSvg, circuitModel} from './view.mjs';
 
 /** Check strict alternation, the shared aura, the resource cap, and the decoded linear map. */
 function checkWalk(outcome) {
   const {frames} = createWalkDemo(outcome);
+  const used = new Set(WALK.config.inputs);
   let previous = 0;
   for (const {state, walk, check} of frames) {
     assert.ok(check.passed && check.inputColumns === 4);
@@ -32,9 +33,18 @@ function checkWalk(outcome) {
       const e = state.events.at(-1);
       assert.equal(e.type, phase);
       assert.equal(e.site, phase === 'prepare' ? to : from);
-      if (phase === 'prepare') assert.ok(!model.pulseSites.includes(to));
+      if (phase === 'prepare') {
+        assert.ok(!used.has(to), 'Walk revisits site ' + to);
+        used.add(to);
+        assert.ok(!model.pulseSites.includes(to));
+      }
       if (phase === 'cz') assert.equal(e.other, to);
-      if (phase === 'measure') assert.equal(e.basis, 'X');
+      if (phase === 'measure') {
+        assert.equal(e.basis, 'X');
+        assert.throws(() => act(state,{type:'prepare',site:from}), /retired/);
+        assert.equal(Object.keys(model.outcomes).length, state.tape.length);
+        assert.equal(model.outcomes[from].bit, state.tape.at(-1).bit);
+      }
     }
     previous = state.events.length;
     const expected = paths.map(path => path.at(-1));
@@ -45,7 +55,9 @@ function checkWalk(outcome) {
   const {state, walk} = frames.at(-1);
   assert.equal(state.status, 'won');
   assert.deepEqual(walk.paths.map(p => p.at(-1)), WALK.config.outputs);
-  assert.equal(new Set(walk.paths.flat()).size, 52);
+  assert.equal(used.size, 56);
+  assert.equal(new Set(walk.paths.flat()).size, walk.paths.flat().length);
+  assert.equal(new Set(state.tape.map(b => b.site)).size, state.tape.length);
   assert.deepEqual(state.remaining, {plus:0, cz:0, measure:0});
   assert.equal(state.peak, 3);
   assert.equal(state.tape.length, 54);

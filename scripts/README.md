@@ -1,6 +1,6 @@
 ---
 date-init: Monday, November 30th 2026, 2:57:19 pm
-date-modified: Tuesday, December 1st 2026, 1:28:57 am
+date-modified: Wednesday, December 16th 2026, 1:50:18 am
 ---
 
 # Centre-growth animation
@@ -32,4 +32,4 @@ From `game/`, run `node export-demos.mjs`, then `python3 render_demos.py`. To re
 
 From the repository root, run `node game/test-walk.mjs` to check the alternating transfers and `python3 -B scripts/render_walk.py` to recreate [the walk GIF](../game/media/walk.gif). The renderer reads the same game positions and joint aura as the playable walk. The original batch exporter covers the other fourteen demos.
 
-Each step moves A and then B. At the bends B can use a site that A has just vacated by preparing a fresh plus there. The old measurement stays in the register. The purple glow marks the region carrying the joint input, and the solid line marks a device CZ.
+Each step moves A and then B. On the 8 × 9 board the two tracks visit 56 distinct sites, including the two inputs. Each of the 54 X measurements leaves a permanent marker and a classical bit. The same rule applies when you take over the walk. The purple glow marks the region carrying the joint input, and the solid line marks a device CZ.

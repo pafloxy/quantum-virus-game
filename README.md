@@ -1,6 +1,6 @@
 ---
 date-init: Monday, November 30th 2026, 9:47:59 am
-date-modified: Wednesday, December 16th 2026, 1:15:17 am
+date-modified: Wednesday, December 16th 2026, 1:50:18 am
 ---
 
 # Gamifying certain quantum protocols
@@ -35,7 +35,7 @@ Most of the game assumes we are on a recatangular lattice with a qubit at each l
 
 This existing calculated demo shows preparation, entangling, destructive measurements and decoding on a small grid. The dedicated four-site linear animation with a pause before revealing the Clifford and byproduct is still to be generated. This is a scripted demonstration, not a student playtest. [Rules and implementation plan](docs/agent-plan.two-paradigms.md#1-transport-on-a-line) · [Solution and calculation](docs/agent-note.solutions.md#1-linear-transport).
 
-We can as well make the quantum state walk around on the lattice. Here we start with two entangled qubits. We move the upper one first and then the lower one. The glow spreads over the third qubit once we apply CZ, and shrinks back to two when we measure the old one in X.
+We can as well make the quantum state walk around on the lattice. Here we start with two entangled qubits. We move the upper one first and then the lower one. The glow spreads over the third qubit once we apply CZ, and shrinks back to two when we measure the old one in X. Once we measure a qubit, neither A nor B can use that site again.
 
 ![Two entangled qubits take turns walking around the lattice and recover their joint state at the exit](game/media/walk.gif)
 

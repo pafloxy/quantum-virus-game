@@ -52,6 +52,11 @@ export function jointBridges(s, model=displayModel(s)) {
     const control = [(from[0]+to[0])/2, (from[1]+to[1])/2];
     if (best >= 2 && from[0] === to[0]) control[0] += from[0] < cols/2 ? 1.1 : -1.1;
     if (best >= 2 && from[1] === to[1]) control[1] += from[1] < s.level.rows/2 ? 1.1 : -1.1;
+    // A two-by-two diagonal through a bend also straddles a lattice site.
+    if (Math.abs(from[0]-to[0]) === 2 && Math.abs(from[1]-to[1]) === 2) {
+      control[0] += .55 * Math.sign(to[1]-from[1]);
+      control[1] -= .55 * Math.sign(to[0]-from[0]);
+    }
     links.push({from,control,to});
     connected.push(to);
   }
